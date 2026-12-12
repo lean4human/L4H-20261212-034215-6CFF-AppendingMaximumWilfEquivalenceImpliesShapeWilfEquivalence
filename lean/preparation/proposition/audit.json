@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin of size zero has one bijection. If exactly one input pattern is empty, their appended ordinary counts already differ at length one.",
+      "clause": "permutation-domain",
+      "conclusion": "For each fixed pair admitted by the antecedent the shape comparison must hold for the entire range of Ferrers boards.",
+      "definitions": "Equiv.Perm of Fin uses the usual permutation model in zero-based coordinates. Adding one to each index and value recovers the paper’s indexing.",
+      "dependencies": "The domain uses Mathlib permutations and finite index types, with the relative-order interpretation on page two of Vatter’s paper.",
+      "hypotheses": "The pair quantifiers have no size restriction. The appended ordinary avoidance comparison is the antecedent of the implication for every pair.",
+      "nonvacuity": "Taking two identical patterns yields a true antecedent for every length. The fixed evidence also gives a pair of distinct patterns with inverse extensions.",
+      "quantifiers": "The two finite lengths are independently universally quantified, and each one carries a universal quantifier over bijections of its own finite index set.",
+      "scope_and_credit": "The universal pair is the domain of the original converse question posed by Alexander Burstein and recorded by Vincent Vatter on page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty original pattern the enlarged index set has just one element, with value zero, so the operation produces the singleton pattern.",
+      "clause": "append-maximum",
+      "conclusion": "The resulting sequence has the original relative order followed by a greatest entry and is the pattern used on each side of the premise.",
+      "definitions": "The original entries have values below the old length. The added terminal position receives the old length, the new unique maximum in zero-based indexing.",
+      "dependencies": "The direct sum definition starts on page five and its piecewise formula appears on page six. Its right factor here is the singleton permutation.",
+      "hypotheses": "At an index below the old length, its strict bound supplies the proof needed to read the original permutation value. The terminal index takes the other branch.",
+      "nonvacuity": "The old length is a valid new value distinct from every original value, and the original bijection supplies all smaller values exactly once.",
+      "quantifiers": "The append operation is defined for each finite permutation and for every position in the enlarged index set.",
+      "scope_and_credit": "Burstein’s question specifies the singleton right factor. Vatter’s Proposition Three point Two discusses closure under arbitrary right factors in the forward direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero both appended patterns are nonempty, so the empty permutation avoids both. Below an appended pattern’s length there is no embedding of its positions.",
+      "clause": "ordinary-wilf-premise",
+      "conclusion": "These equalities express ordinary Wilf equivalence as defined by Vatter and form the premise of the implication.",
+      "definitions": "The constant height equal to the permutation length gives a full square. Every candidate rook and every selected row and column intersection fits in that square.",
+      "dependencies": "This clause uses the append, containment and counting definitions in the target. The ordinary Wilf equivalence definition is on page ten.",
+      "hypotheses": "Both counts take the appended patterns as input. Their equality at every length is assumed before the target quantifies over Ferrers boards.",
+      "nonvacuity": "Any identity pair satisfies every equality, and the distinct pair in the handoff satisfies them through inversion of the extended patterns in square avoidance classes.",
+      "quantifiers": "The same natural length ranges over all sizes on both sides of the ordinary avoidance count equality, independently of the input pattern lengths.",
+      "scope_and_credit": "The appended ordinary comparison is Burstein’s premise on page twelve. The ordinary equivalence example following the question has different appended counts and fails this premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty pattern has an empty embedding and vacuous comparisons. A pattern with more positions than the placement has columns cannot occur.",
+      "clause": "pattern-containment",
+      "conclusion": "These conditions are precisely the occurrence of the square rook placement obtained by selecting the indicated rows and columns.",
+      "definitions": "The selected row values have the pattern’s relative order by the comparison equivalence. Checking each selected column against every selected row puts the entire induced square on the board.",
+      "dependencies": "The order embedding and strict inequalities implement deletion of rows and columns with the whole induced square present, as specified on page eleven.",
+      "hypotheses": "A pattern’s input values are distinct because original patterns are permutations and appended patterns have a new unique maximum. The selected rows are distinct by injectivity of the placement.",
+      "nonvacuity": "The selected rooks of the whole identity placement show an actual occurrence on a square when the pattern is the identity of the same positive order.",
+      "quantifiers": "An occurrence chooses one strictly increasing embedding of positions. Both the relative order test and the board test then quantify over every pair of selected positions.",
+      "scope_and_credit": "Vatter explicitly requires the whole square to fit on page eleven. That definition fixes what the avoidance in Burstein’s question counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive size board with a column of height zero or with an empty row gives an empty subtype. The empty board has one empty placement before imposing avoidance.",
+      "clause": "full-rook-avoidance",
+      "conclusion": "The cardinality of the resulting finite subtype equals the number of avoiding full rook placements in the frozen manuscript.",
+      "definitions": "A bijection supplies exactly one rook in each column and each row. Each row index must be below its column height and the placement must have no pattern occurrence.",
+      "dependencies": "This clause uses Mathlib finite permutation cardinality and the local occurrence test, following the square-placement interpretation on pages ten and eleven.",
+      "hypotheses": "The board membership test applies to every rook of the full placement. The separate occurrence test applies to every cell induced by the selected rows and columns.",
+      "nonvacuity": "A full square has full rook placements, and for a pattern longer than the square’s order every one of those placements is counted as avoiding it.",
+      "quantifiers": "The finite count ranges over bijections between column indices and row indices and checks the placement condition at every column.",
+      "scope_and_credit": "Full rook placements and their pattern avoidance are the definitions from Vatter that underlie the comparison in Burstein’s original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A Ferrers shape with different numbers of rows and columns has zero full placements for each pattern. Zero padding in the square representation likewise contributes only tautological equalities when a row or column is empty.",
+      "clause": "shape-wilf-conclusion",
+      "conclusion": "Equality for each admissible height profile is equality of the original avoiding full rook counts for every Ferrers shape.",
+      "definitions": "Reading columns from left to right and rows from bottom to top represents each Ferrers board with equally many rows and columns by weakly decreasing heights.",
+      "dependencies": "The conclusion uses the target’s finite avoidance count and Vatter’s every-shape definition on page eleven, together with the elementary matching of full placements to bijections.",
+      "hypotheses": "The all-length appended ordinary comparison is assumed. Antitonicity and the height bound specify southwest-aligned Ferrers shapes in the square indexing grid.",
+      "nonvacuity": "Admissible profiles include full squares and Ferrers subboards of squares that admit full placements. The board with heights six, six, six, six, six and four is one such profile.",
+      "quantifiers": "For every natural order and every antitone column-height profile bounded by that order, both counts use the same profile and the respective original pattern.",
+      "scope_and_credit": "The implication runs from ordinary equivalence of extensions to shape equivalence of original patterns, which is the direction asked by Burstein on page twelve.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a2466b59f6461c49d271b68d2dcb55c9a0e1a25f4206a275be881207d1fc4a4b",
+  "repository": "lean4human/L4H-20261212-034215-6CFF-AppendingMaximumWilfEquivalenceImpliesShapeWilfEquivalence",
+  "reviewer_operation": "site-review-K0PgmUKc8C9vXkNGD71o84AJX6xylSRp-7XDWEYfKIo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean cover all of Question Three point Six on page twelve. The pair is universal, singleton appending preserves the original entries and adds the new maximum, ordinary count equality ranges over all lengths, and the conclusion compares the original patterns on every Ferrers shape. The placement test requires the entire selected square specified on page eleven. Square index sets suffice because any board with unequal dimensions has no full placement, so those omitted representations give equal zero counts automatically. Vatter records Burstein’s conference question and attributes the preceding forward closure result to its established sources.",
+  "source_digest": "b361506fbda79a375158e73fd08c791cae15b7470f508aa7e5e1f56b923d8765",
+  "target_id": "proposition"
+}

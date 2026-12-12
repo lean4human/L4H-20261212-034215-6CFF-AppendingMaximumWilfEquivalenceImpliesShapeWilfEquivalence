@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the following implication hold for every pair of finite permutations $\\alpha$ and $\\beta$?",
+      "id": "permutation-domain",
+      "lean_fragment": "  ∀ (k l : ℕ) (α : Equiv.Perm (Fin k)) (β : Equiv.Perm (Fin l)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The direct sum $\\pi\\oplus 1$ appends a new maximum to $\\pi$. The set $\\operatorname{Av}_n(\\pi)$ consists of the permutations of length $n$ having no subsequence in the same relative order as $\\pi$.",
+      "id": "append-maximum",
+      "lean_fragment": "  let appendMax {k : ℕ} (p : Equiv.Perm (Fin k)) (i : Fin (k + 1)) : ℕ :=\n    if h : i.val < k then (p ⟨i.val, h⟩).val else k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl[\\forall n\\ge 0,\\ |\\operatorname{Av}_n(\\alpha\\oplus 1)|=|\\operatorname{Av}_n(\\beta\\oplus 1)|\\bigr]\n\\quad\\Longrightarrow\\quad",
+      "id": "ordinary-wilf-premise",
+      "lean_fragment": "    (∀ n : ℕ,\n      avoidCount (fun _ : Fin n => n) (appendMax α) =\n        avoidCount (fun _ : Fin n => n) (appendMax β)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A full rook placement on a Ferrers board has exactly one rook in each row and column. It contains $\\pi$ if the rooks in some selected columns, read from left to right, have the same relative order as $\\pi$ and every intersection of those columns with the rows of those rooks belongs to the board. The set $\\operatorname{FRP}_B(\\pi)$ consists of the full rook placements on $B$ that avoid $\\pi$.",
+      "id": "pattern-containment",
+      "lean_fragment": "  let occurs {k n : ℕ} (height : Fin n → ℕ) (pat : Fin k → ℕ)\n      (p : Equiv.Perm (Fin n)) : Prop :=\n    ∃ cols : Fin k ↪o Fin n,\n      (∀ i j : Fin k, pat i < pat j ↔ p (cols i) < p (cols j)) ∧\n      (∀ i j : Fin k, (p (cols j)).val < height (cols i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A full rook placement on a Ferrers board has exactly one rook in each row and column. It contains $\\pi$ if the rooks in some selected columns, read from left to right, have the same relative order as $\\pi$ and every intersection of those columns with the rows of those rooks belongs to the board. The set $\\operatorname{FRP}_B(\\pi)$ consists of the full rook placements on $B$ that avoid $\\pi$.",
+      "id": "full-rook-avoidance",
+      "lean_fragment": "  let avoidCount {k n : ℕ} (height : Fin n → ℕ) (pat : Fin k → ℕ) : ℕ :=\n    Nat.card {p : Equiv.Perm (Fin n) //\n      (∀ i : Fin n, (p i).val < height i) ∧ ¬ occurs height pat p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl[\\forall B,\\ |\\operatorname{FRP}_B(\\alpha)|=|\\operatorname{FRP}_B(\\beta)|\\bigr],\n$$\nwhere $B$ ranges over Ferrers boards. Prove the implication or give two permutations satisfying its premise and a Ferrers board on which their avoidance counts differ.",
+      "id": "shape-wilf-conclusion",
+      "lean_fragment": "    ∀ (n : ℕ) (height : Fin n → ℕ), Antitone height →\n      (∀ i : Fin n, height i ≤ n) →\n      avoidCount height (fun i : Fin k => (α i).val) =\n        avoidCount height (fun i : Fin l => (β i).val)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-51f2d443303db7543b93432682f3c58a51591919",
+  "reading": {
+    "en": {
+      "contribution": "The formulation compares the extended patterns at every permutation length and the original patterns on every Ferrers board. It spells out that all cells in the selected rows and columns must fit on the board for the pattern to occur.",
+      "credit": "Alexander Burstein posed the question at Permutation Patterns in 2025, as Vincent Vatter reports in the second version of his paper. Babson and West observed the forward closure property, which Backelin, West and Xin stated explicitly.",
+      "motivation": "Shape Wilf equivalence compares avoiders on every Ferrers board. Burstein asks whether the ordinary avoidance counts obtained after appending a maximum determine the original patterns’ avoidance counts on each board.",
+      "statement": "Does the following implication hold for every pair of finite permutations $\\alpha$ and $\\beta$?\n$$\n\\bigl[\\forall n\\ge 0,\\ |\\operatorname{Av}_n(\\alpha\\oplus 1)|=|\\operatorname{Av}_n(\\beta\\oplus 1)|\\bigr]\n\\quad\\Longrightarrow\\quad\n\\bigl[\\forall B,\\ |\\operatorname{FRP}_B(\\alpha)|=|\\operatorname{FRP}_B(\\beta)|\\bigr],\n$$\nwhere $B$ ranges over Ferrers boards. Prove the implication or give two permutations satisfying its premise and a Ferrers board on which their avoidance counts differ.",
+      "title": "Burstein’s question on Wilf equivalence after appending a maximum"
+    },
+    "zh": {
+      "contribution": "题面要求在所有长度比较扩张模式的普通避免数，并在每个 Ferrers 棋盘比较原模式的满车避免数。模式出现要求所选行列的所有交格都在棋盘内。",
+      "credit": "Vincent Vatter 在论文第二版记录了 Alexander Burstein 在二〇二五年置换模式会议上提出的问题。Babson 与 West 首先观察到正向闭包性质，Backelin、West 与 Xin 明确表述了这项性质。",
+      "motivation": "形状 Wilf 等价要求在每个 Ferrers 棋盘上分别比较避免数。Burstein 问追加最大元后得到的普通避免数是否足以决定原置换在各个棋盘上的避免数。",
+      "statement": "下列蕴含式对任意两个有限置换 $\\alpha$ 和 $\\beta$ 是否成立？\n$$\n\\bigl[\\forall n\\ge 0,\\ |\\operatorname{Av}_n(\\alpha\\oplus 1)|=|\\operatorname{Av}_n(\\beta\\oplus 1)|\\bigr]\n\\quad\\Longrightarrow\\quad\n\\bigl[\\forall B,\\ |\\operatorname{FRP}_B(\\alpha)|=|\\operatorname{FRP}_B(\\beta)|\\bigr],\n$$\n其中 $B$ 遍历 Ferrers 棋盘。请证明该蕴含式，或给出满足前提的两个置换及一个使其避免数不同的 Ferrers 棋盘。",
+      "title": "Burstein 关于追加最大元后的 Wilf 等价问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034215-6CFF-AppendingMaximumWilfEquivalenceImpliesShapeWilfEquivalence",
+  "review_scope": {
+    "boundary_cases": "The target includes empty permutations and the empty board. Appended patterns are always nonempty, and unequal appended lengths are distinguished at the shorter length. Ferrers boards with unequal dimensions have zero full placements on either side.",
+    "correspondence": {
+      "conclusion": "For every Ferrers board, the two original patterns have equal numbers of avoiding full rook placements.",
+      "correspondence": "The target uses square constant heights in the antecedent and all bounded antitone heights in the consequent. Increasing column selection, pairwise order equivalence and membership of all selected intersections implement the paper’s containment rule.",
+      "definitions": "Page two defines classical containment by relative order. Pages five and six define the direct sum. Pages ten and eleven define ordinary Wilf equivalence, full rook placements and shape Wilf equivalence.",
+      "hypotheses": "For an arbitrary pair of finite permutation patterns, assume their singleton right direct sums have equal avoidance counts at every ordinary permutation length.",
+      "reviewer": "site-review-K0PgmUKc8C9vXkNGD71o84AJX6xylSRp-7XDWEYfKIo",
+      "scope": "The frozen clause formalizes the whole question about a fixed singleton right factor. Proposition Three point Two supplies the surrounding forward closure property, and Question Three point Five separately asks about generation by known results.",
+      "source_statement": "Vatter’s second version records Alexander Burstein’s Question Three point Six in Section Three on page twelve, with attribution to the 2025 Permutation Patterns conference in the preceding sentence."
+    },
+    "dependencies": "The formulation depends on Mathlib finite permutations, order embeddings, antitone functions and finite cardinality. The manuscript comparison depends on the definitions on pages two, six, ten and eleven and the question on page twelve.",
+    "domains": "Pattern lengths and board orders are natural numbers. A board admitting a full placement has equal numbers of rows and columns. Each full placement is a bijection of the square index sets satisfying the board bounds.",
+    "nonvacuity": "Identical patterns satisfy the premise. The documented distinct pair with inverse extensions also satisfies it, because inverting a permutation exchanges avoidance of a pattern and avoidance of its inverse. This permits a genuine test of the board conclusion.",
+    "preparer": "site-publication-51f2d443303db7543b93432682f3c58a51591919",
+    "reviewer": "site-review-K0PgmUKc8C9vXkNGD71o84AJX6xylSRp-7XDWEYfKIo",
+    "source_sha256": "b361506fbda79a375158e73fd08c791cae15b7470f508aa7e5e1f56b923d8765",
+    "target_digest": "3c8e7228ade16053d1f2523525aff38abcd6e0f673c814dae3c82d71aab9c6f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexander Burstein"
+    ],
+    "locator": "Section Three, page twelve, Question Three point Six and the preceding sentence crediting Burstein at Permutation Patterns 2025.",
+    "path": "README.md",
+    "prior_credit": "Alexander Burstein posed the converse at Permutation Patterns 2025. Vincent Vatter recorded it in version two. Babson and West observed the forward closure property, which Backelin, West and Xin made explicit. The example following the question uses Stankova’s ordinary Wilf equivalence, later given a bijective proof by Bloom. Its extensions have different avoidance counts at length eight.",
+    "revision": "51f2d443303db7543b93432682f3c58a51591919",
+    "sha256": "b361506fbda79a375158e73fd08c791cae15b7470f508aa7e5e1f56b923d8765"
+  },
+  "source_digest": "b361506fbda79a375158e73fd08c791cae15b7470f508aa7e5e1f56b923d8765",
+  "sources": {
+    "README.md": {
+      "sha256": "b361506fbda79a375158e73fd08c791cae15b7470f508aa7e5e1f56b923d8765"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let appendMax {k : ℕ} (p : Equiv.Perm (Fin k)) (i : Fin (k + 1)) : ℕ :=\n    if h : i.val < k then (p ⟨i.val, h⟩).val else k\n  let occurs {k n : ℕ} (height : Fin n → ℕ) (pat : Fin k → ℕ)\n      (p : Equiv.Perm (Fin n)) : Prop :=\n    ∃ cols : Fin k ↪o Fin n,\n      (∀ i j : Fin k, pat i < pat j ↔ p (cols i) < p (cols j)) ∧\n      (∀ i j : Fin k, (p (cols j)).val < height (cols i))\n  let avoidCount {k n : ℕ} (height : Fin n → ℕ) (pat : Fin k → ℕ) : ℕ :=\n    Nat.card {p : Equiv.Perm (Fin n) //\n      (∀ i : Fin n, (p i).val < height i) ∧ ¬ occurs height pat p}\n  ∀ (k l : ℕ) (α : Equiv.Perm (Fin k)) (β : Equiv.Perm (Fin l)),\n    (∀ n : ℕ,\n      avoidCount (fun _ : Fin n => n) (appendMax α) =\n        avoidCount (fun _ : Fin n => n) (appendMax β)) →\n    ∀ (n : ℕ) (height : Fin n → ℕ), Antitone height →\n      (∀ i : Fin n, height i ≤ n) →\n      avoidCount height (fun i : Fin k => (α i).val) =\n        avoidCount height (fun i : Fin l => (β i).val)\n",
+    "state": "preparing",
+    "target_digest": "3c8e7228ade16053d1f2523525aff38abcd6e0f673c814dae3c82d71aab9c6f0"
+  },
+  "target_id": "proposition"
+}
