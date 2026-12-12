@@ -24,6 +24,30 @@
           "value": "本题考察追加最大元后得到的普通避免数，能否决定原置换在每个 Ferrers 形状上的避免数。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes empty permutations and the empty board. Appended patterns are always nonempty, and unequal appended lengths are distinguished at the shorter length. Ferrers boards with unequal dimensions have zero full placements on either side.",
+        "correspondence": {
+          "conclusion": "For every Ferrers board, the two original patterns have equal numbers of avoiding full rook placements.",
+          "correspondence": "The target uses square constant heights in the antecedent and all bounded antitone heights in the consequent. Increasing column selection, pairwise order equivalence and membership of all selected intersections implement the paper’s containment rule.",
+          "definitions": "Page two defines classical containment by relative order. Pages five and six define the direct sum. Pages ten and eleven define ordinary Wilf equivalence, full rook placements and shape Wilf equivalence.",
+          "hypotheses": "For an arbitrary pair of finite permutation patterns, assume their singleton right direct sums have equal avoidance counts at every ordinary permutation length.",
+          "reviewer": "site-review-K0PgmUKc8C9vXkNGD71o84AJX6xylSRp-7XDWEYfKIo",
+          "scope": "The frozen clause formalizes the whole question about a fixed singleton right factor. Proposition Three point Two supplies the surrounding forward closure property, and Question Three point Five separately asks about generation by known results.",
+          "source_statement": "Vatter’s second version records Alexander Burstein’s Question Three point Six in Section Three on page twelve, with attribution to the 2025 Permutation Patterns conference in the preceding sentence."
+        },
+        "dependencies": "The formulation depends on Mathlib finite permutations, order embeddings, antitone functions and finite cardinality. The manuscript comparison depends on the definitions on pages two, six, ten and eleven and the question on page twelve.",
+        "domains": "Pattern lengths and board orders are natural numbers. A board admitting a full placement has equal numbers of rows and columns. Each full placement is a bijection of the square index sets satisfying the board bounds.",
+        "evidence": {
+          "audit_sha256": "273acd01f7c4f724f379c00f623f8dc06d63d582767fa8337df4700f5f9a218b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a2466b59f6461c49d271b68d2dcb55c9a0e1a25f4206a275be881207d1fc4a4b"
+        },
+        "nonvacuity": "Identical patterns satisfy the premise. The documented distinct pair with inverse extensions also satisfies it, because inverting a permutation exchanges avoidance of a pattern and avoidance of its inverse. This permits a genuine test of the board conclusion.",
+        "preparer": "site-publication-51f2d443303db7543b93432682f3c58a51591919",
+        "reviewer": "site-review-K0PgmUKc8C9vXkNGD71o84AJX6xylSRp-7XDWEYfKIo",
+        "source_sha256": "b361506fbda79a375158e73fd08c791cae15b7470f508aa7e5e1f56b923d8765",
+        "target_digest": "3c8e7228ade16053d1f2523525aff38abcd6e0f673c814dae3c82d71aab9c6f0"
+      },
       "source": {
         "authors": [
           "Alexander Burstein"
@@ -34,7 +58,7 @@
         "revision": "51f2d443303db7543b93432682f3c58a51591919",
         "sha256": "b361506fbda79a375158e73fd08c791cae15b7470f508aa7e5e1f56b923d8765"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c8e7228ade16053d1f2523525aff38abcd6e0f673c814dae3c82d71aab9c6f0"
     }
   }
